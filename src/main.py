@@ -65,7 +65,17 @@ class SignalCellularAutomaton:
         eligible_births = (~self.alive) & (neighbours == 3)
         births = eligible_births & (self.rng.random(self.alive.shape) < birth_probability)
 
-        self.alive = survives | births
+        # A very small signal-driven seeding rate keeps the system visibly
+        # active even after ordinary Life patterns become sparse. Stronger
+        # input produces more exploratory births in empty/low-neighbour areas.
+        signal_seed_rate = 0.00015 + 0.0015 * birth_probability
+        signal_seeds = (
+            (~self.alive)
+            & (neighbours <= 2)
+            & (self.rng.random(self.alive.shape) < signal_seed_rate)
+        )
+
+        self.alive = survives | births | signal_seeds
         self.age = np.where(self.alive, np.minimum(self.age + 1, 20), 0)
         return self.age
 
@@ -79,7 +89,7 @@ def run():
     figure, axis = plt.subplots(figsize=(8, 8))
     figure.canvas.manager.set_window_title("Signal Garden — live cellular automaton")
     image = axis.imshow(automaton.age, cmap="viridis", vmin=0, vmax=20,
-                        interpolation="nearest", animated=True)
+                        interpolation="nearest")
     axis.set_xticks([])
     axis.set_yticks([])
     title = axis.set_title("Starting simulated sensor…")
