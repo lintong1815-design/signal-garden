@@ -84,7 +84,9 @@ A screen recording of the running application is included alongside the animated
 
 ## Reflection
 
-The interface makes the signal-to-behaviour relationship legible by showing the current signal level and birth probability beside the evolving grid. The neighbour rules preserve local structure, while the signal and probabilistic birth introduce variation. This creates an interaction between predictable rules and less predictable global outcomes. A limitation is that one global signal value affects the whole grid uniformly; it does not create spatially local influence. The simulated input also demonstrates the mapping without testing how it feels with a real microphone. A next iteration could replace the signal generator with live audio amplitude, compare different mappings, and study how smoothing affects responsiveness.
+While running Signal Garden, I observed that the grid changed over time as the simulated signal level and birth chance changed. The moving average made the signal appear smoother, while the cellular automaton rules kept each cell’s behaviour connected to its neighbours. I found that adjusting the signal-controlled birth probability made the system more active, although the resulting patterns were still unpredictable.
+
+One limitation is that the input is simulated rather than captured from a real sensor or microphone. The same signal also affects the whole grid, so different areas cannot respond independently. In a future version, I would connect a microphone or another sensor and explore ways for local input to affect different parts of the grid.
 
 ### Limitations and future work
 
@@ -92,8 +94,6 @@ The interface makes the signal-to-behaviour relationship legible by showing the 
 - A single global birth probability does not represent spatially localized input.
 - The 5–95% mapping and 12-sample smoothing window are design choices that could be tuned through observation.
 - Future work could use live microphone amplitude, compare different mappings, or let signal features affect multiple automaton parameters.
-
-The reflection above describes the current implementation and rendered demonstration. Add any personal observations from your own live run before final submission.
 
 ## Run the project
 
