@@ -60,22 +60,25 @@ The world is a 70 × 70 grid. Each cell is either alive or dead; an age grid sto
 1. A living cell survives when it has two or three living neighbours.
 2. A dead cell with exactly three living neighbours is eligible for birth.
 3. The signal-controlled probability determines whether each eligible birth occurs.
+4. A small signal-dependent seeding rate can introduce occasional cells in otherwise sparse areas, keeping the visual system active as the signal changes.
 
-This preserves local neighbour interactions while letting the live signal control the system's overall tendency to grow. The automaton uses a seeded random generator so the initial state and stochastic updates can be reproduced.
+This preserves local neighbour interactions while letting the live signal control the system's overall tendency to grow. The automaton uses a seeded random generator for its stochastic updates.
 
 ### Interface design
 
-The input is not mapped directly to individual cell coordinates. Instead, the smoothed signal controls one meaningful global behaviour: how often a locally eligible cell is born. This keeps the relationship legible and creates a balance between structure (neighbour rules) and variation (signal modulation and stochastic births).
+The input is not mapped directly to individual cell coordinates. Instead, the smoothed signal controls the likelihood of locally eligible births and a low rate of exploratory seeding in sparse areas. This keeps the relationship legible and creates a balance between structure (neighbour rules) and variation (signal modulation and stochastic births).
 
 ## Results
 
 The program opens an animated grid. The title reports the current signal level and birth chance; the colour map shows cell age. Close the plot window to stop the program.
 
-An animated demo of the cellular automaton responding to a generated signal is included here. The GIF is a rendered demonstration of the same rules; it is not a screen recording of the live application.
+A screen recording of the running application is included alongside the animated preview. The input signal is simulated in real time; it is not microphone audio.
 
-![Signal Garden animated demo](demo.gif)
+**Live application recording:** [demo.mov](demo.mov)
 
-**Animated demo file:** [`demo.gif`](demo.gif)
+![Signal Garden animated preview](demo.gif)
+
+**Animated preview file:** [`demo.gif`](demo.gif)
 
 **Observed behaviour:** In the rendered demonstration, a higher smoothed signal value raises the probability of birth for cells with exactly three neighbours. The familiar local survival rules still constrain where growth can occur. In longer runs, stochastic births and changing signal levels can also make the population thin out, so the signal does not directly dictate a fixed shape.
 
